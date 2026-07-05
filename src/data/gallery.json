@@ -1,0 +1,56 @@
+[
+  {
+    "id": "maternity-001",
+    "image": "/images/maternity/001.jpg",
+    "category": "maternity",
+    "title": "The Quiet Before",
+    "caption": "A silhouette in golden window light, weeks before everything changes.",
+    "exif": "85mm · f/1.4 · ISO 100",
+    "featured": true
+  },
+  {
+    "id": "maternity-002",
+    "image": "/images/maternity/002.jpg",
+    "category": "maternity",
+    "title": "Carried in Gold",
+    "caption": "Backlit at dusk — the last warm light of the day, held close.",
+    "exif": "50mm · f/1.8 · ISO 200",
+    "featured": true
+  },
+  {
+    "id": "maternity-003",
+    "image": "/images/maternity/003.jpg",
+    "category": "maternity",
+    "title": "Two Heartbeats",
+    "caption": "Studio stillness, one breath shared between two lives.",
+    "exif": "85mm · f/2.0 · ISO 100",
+    "featured": true
+  },
+  {
+    "id": "portrait-001",
+    "image": "/images/portrait/001.jpg",
+    "category": "portrait",
+    "title": "Amber Study",
+    "caption": "A single key light, a face half in shadow, nothing else needed.",
+    "exif": "85mm · f/1.4 · ISO 100",
+    "featured": true
+  },
+  {
+    "id": "portrait-002",
+    "image": "/images/portrait/002.jpg",
+    "category": "portrait",
+    "title": "After the Rain",
+    "caption": "Natural light through a north window, quiet and unhurried.",
+    "exif": "35mm · f/2.0 · ISO 400",
+    "featured": true
+  },
+  {
+    "id": "portrait-003",
+    "image": "/images/portrait/003.jpg",
+    "category": "portrait",
+    "title": "Golden Hour, Interior",
+    "caption": "Late sun through linen curtains — portraiture at its warmest.",
+    "exif": "50mm · f/1.4 · ISO 160",
+    "featured": true
+  }
+]

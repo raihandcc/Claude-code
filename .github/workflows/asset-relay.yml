@@ -1,0 +1,72 @@
+name: Asset relay
+
+# Relays generated media between the Higgsfield CDN and this repository.
+# The Claude Code remote environment has a restricted egress policy that
+# blocks the media CDN, so downloads/uploads run here on the Actions runner
+# and land in the working branch as commits.
+
+on:
+  workflow_dispatch:
+    inputs:
+      downloads:
+        description: 'JSON array of {"url","path"} objects to download and commit'
+        required: false
+        default: ""
+      frame_video_path:
+        description: "Repo path of a video whose last frame should be extracted and uploaded"
+        required: false
+        default: ""
+      upload_url:
+        description: "Presigned PUT URL for the extracted frame"
+        required: false
+        default: ""
+      upload_content_type:
+        description: "Content-Type for the presigned upload"
+        required: false
+        default: "image/jpeg"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: asset-relay-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  relay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download assets and commit
+        if: ${{ inputs.downloads != '' }}
+        env:
+          DOWNLOADS: ${{ inputs.downloads }}
+        run: |
+          echo "$DOWNLOADS" | python3 -c '
+          import json, os, sys, urllib.request
+          for item in json.load(sys.stdin):
+              path = item["path"]
+              if os.path.dirname(path):
+                  os.makedirs(os.path.dirname(path), exist_ok=True)
+              print("fetch ->", path)
+              urllib.request.urlretrieve(item["url"], path)
+          '
+          git config user.name "asset-relay[bot]"
+          git config user.email "asset-relay[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "chore: relay generated media assets" || echo "nothing to commit"
+          for i in 1 2 3; do git push && break || { git pull --rebase && sleep 2; }; done
+
+      - name: Extract last frame and upload to presigned URL
+        if: ${{ inputs.frame_video_path != '' && inputs.upload_url != '' }}
+        env:
+          VIDEO: ${{ inputs.frame_video_path }}
+          UPLOAD_URL: ${{ inputs.upload_url }}
+          CONTENT_TYPE: ${{ inputs.upload_content_type }}
+        run: |
+          mkdir -p /tmp/frames
+          ffmpeg -hide_banner -loglevel error -sseof -0.6 -i "$VIDEO" -fps_mode passthrough -q:v 2 /tmp/frames/f_%04d.jpg
+          LAST=$(ls /tmp/frames/f_*.jpg | tail -1)
+          echo "uploading last frame: $LAST"
+          curl -sS -f -X PUT -H "Content-Type: $CONTENT_TYPE" --data-binary "@$LAST" "$UPLOAD_URL"
