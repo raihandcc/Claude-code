@@ -38,6 +38,7 @@ export default function ContactPage() {
               <select
                 id="session"
                 name="session"
+                suppressHydrationWarning
                 className="w-full border-b border-line bg-transparent py-3 text-sm font-light text-cream outline-none transition-colors focus:border-gold"
                 defaultValue="maternity"
               >
@@ -60,6 +61,7 @@ export default function ContactPage() {
                 id="message"
                 name="message"
                 rows={5}
+                suppressHydrationWarning
                 placeholder="Due dates, dreams, questions — all welcome."
                 className="w-full resize-none border-b border-line bg-transparent py-3 text-sm font-light text-cream placeholder:text-cream-dim/50 outline-none transition-colors focus:border-gold"
               />
@@ -129,6 +131,7 @@ function Field({
         name={name}
         type={type}
         required
+        suppressHydrationWarning
         className="w-full border-b border-line bg-transparent py-3 text-sm font-light text-cream outline-none transition-colors focus:border-gold"
       />
     </div>

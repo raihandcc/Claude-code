@@ -14,9 +14,9 @@ make_img() {
   ffmpeg -hide_banner -loglevel error -y \
     -f lavfi -i "color=c=black:s=${W}x${H},format=rgb24" \
     -vf "geq=\
-r='st(0, exp(-(pow((X-${gx})/${sx},2)+pow((Y-${gy})/${sy},2)))); st(1, exp(-(pow((X-${gx})/(${sx}*0.38),2)+pow((Y-${gy})/(${sy}*0.38),2)))); 26 + ${warm}*(150*ld(0) + 70*ld(1))':\
-g='st(0, exp(-(pow((X-${gx})/${sx},2)+pow((Y-${gy})/${sy},2)))); st(1, exp(-(pow((X-${gx})/(${sx}*0.38),2)+pow((Y-${gy})/(${sy}*0.38),2)))); 20 + ${warm}*(108*ld(0) + 58*ld(1))':\
-b='st(0, exp(-(pow((X-${gx})/${sx},2)+pow((Y-${gy})/${sy},2)))); st(1, exp(-(pow((X-${gx})/(${sx}*0.38),2)+pow((Y-${gy})/(${sy}*0.38),2)))); 15 + ${warm}*(56*ld(0) + 34*ld(1))',\
+r='st(0, exp(-(pow((X-${gx})/${sx},2)+pow((Y-${gy})/${sy},2)))); st(1, exp(-(pow((X-${gx})/(${sx}*0.38),2)+pow((Y-${gy})/(${sy}*0.38),2)))); clip(26 + ${warm}*(150*ld(0) + 70*ld(1)), 0, 255)':\
+g='st(0, exp(-(pow((X-${gx})/${sx},2)+pow((Y-${gy})/${sy},2)))); st(1, exp(-(pow((X-${gx})/(${sx}*0.38),2)+pow((Y-${gy})/(${sy}*0.38),2)))); clip(20 + ${warm}*(108*ld(0) + 58*ld(1)), 0, 255)':\
+b='st(0, exp(-(pow((X-${gx})/${sx},2)+pow((Y-${gy})/${sy},2)))); st(1, exp(-(pow((X-${gx})/(${sx}*0.38),2)+pow((Y-${gy})/(${sy}*0.38),2)))); clip(15 + ${warm}*(56*ld(0) + 34*ld(1)), 0, 255)',\
 vignette=PI/4.8,noise=alls=5:allf=t+u,format=yuvj420p" \
     -frames:v 1 -q:v 3 "$out"
   echo "made $out"

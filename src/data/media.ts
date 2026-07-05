@@ -34,12 +34,12 @@ export const introClips: IntroSegment[] = [
     localFile: "intro-2.mp4",
   },
   {
-    src: "REMOTE_CLIP_3",
+    src: "https://d8j0ntlcm91z4.cloudfront.net/user_3G48L7ssVbLYRKrREqhUVNwqMd4/hf_20260705_032646_60911f6e-25cd-4ce6-a176-5b683ed25e6d.mp4",
     duration: 8,
     localFile: "intro-3.mp4",
   },
   {
-    src: "REMOTE_CLIP_4",
+    src: "https://d8j0ntlcm91z4.cloudfront.net/user_3G48L7ssVbLYRKrREqhUVNwqMd4/hf_20260705_034229_f939d1fd-ce64-4b2a-8ffb-19846302167d.mp4",
     duration: 8,
     localFile: "intro-4.mp4",
   },

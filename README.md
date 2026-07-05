@@ -1,36 +1,81 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Where Light Becomes Life
 
-## Getting Started
+Cinematic maternity & portrait photography portfolio. The homepage travels
+through a camera lens — light enters, passes the glass, the aperture opens,
+the sensor ignites — then dissolves into the hero photograph. Scroll drives
+the journey.
 
-First, run the development server:
+Built with Next.js (App Router) + Tailwind CSS + Lenis smooth scroll.
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Replace the placeholder images with your photos
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Every image is a plain file under `public/images` — drop yours over the
+placeholders (same filenames), no code changes needed:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+public/images/hero.jpg            ← hero reveal (16:9-ish, large)
+public/images/about.jpg           ← about portrait (4:5)
+public/images/maternity/001.jpg   ← gallery
+public/images/portrait/001.jpg    ← gallery
+```
 
-## Learn More
+### Add a new gallery photo
 
-To learn more about Next.js, take a look at the following resources:
+1. Drop the file in `public/images/maternity/` or `public/images/portrait/`
+2. Add one entry to `src/data/gallery.json`:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```json
+{
+  "id": "maternity-004",
+  "image": "/images/maternity/004.jpg",
+  "category": "maternity",
+  "title": "New Light",
+  "caption": "One line about the frame.",
+  "exif": "85mm · f/1.4 · ISO 100",
+  "featured": true
+}
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+`featured: true` shows it on the homepage; every entry shows on its
+category page. No component code needs editing.
 
-## Deploy on Vercel
+## Intro film clips
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The four Seedance-generated clips currently stream from their generation
+CDN (temporary placeholder hosting, configured in `src/data/media.ts`).
+To serve them from this repo instead — recommended, and it also produces a
+scrub-optimized re-encode plus a compressed mobile cut — run this once on a
+machine with normal internet access (ffmpeg recommended):
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+node scripts/download-assets.mjs
+```
+
+Files land in `public/video/` (`intro-1.mp4` … `intro-4.mp4`,
+`intro-mobile.mp4`) and are preferred automatically the moment they exist.
+Drop-in replacement with your own clips works the same way.
+
+## Behavior notes
+
+- **First visit:** the intro auto-plays ~1s, then scroll scrubs the film;
+  it dissolves into `hero.jpg` at the end.
+- **Returning visitors** (`localStorage` key `wlbl:intro-seen`) skip
+  straight to the hero. A small "Replay film" button brings it back.
+- **Mobile** plays a significantly shortened journey (or the compressed
+  `intro-mobile.mp4` when present).
+- **Reduced motion** preference skips the intro entirely.
+
+## Site map
+
+`/` home · `/portfolio` (+ `/portfolio/maternity`, `/portfolio/portrait`) ·
+`/about` · `/experience` · `/investment` · `/faq` · `/blog` · `/contact`
+
+All pages share the layout, navigation (aperture menu), footer, and film
+grain. Interior pages are elegant placeholders ready to be filled in.

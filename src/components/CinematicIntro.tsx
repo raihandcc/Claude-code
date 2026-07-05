@@ -282,6 +282,7 @@ export default function CinematicIntro({
             src={poster}
             alt=""
             aria-hidden="true"
+            onError={(e) => (e.currentTarget.style.display = "none")}
             className="absolute inset-0 h-full w-full object-cover transition-opacity duration-1000"
             style={{ opacity: state.current.started ? 0 : 0.5 }}
           />
