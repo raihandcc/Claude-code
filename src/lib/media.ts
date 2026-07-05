@@ -42,7 +42,7 @@ export function resolveIntroMedia(): ResolvedIntroMedia {
 
   const mobileLocal = localVideo(mobileLocalFile);
   const mobileSegments = mobileLocal
-    ? [{ src: mobileLocal, duration: 16 }]
+    ? [{ src: mobileLocal, duration: 10.1 }]
     : mobileClipIndexes
         .map((i) => introClips[i])
         .filter(Boolean)
